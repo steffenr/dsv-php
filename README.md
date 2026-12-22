@@ -187,7 +187,8 @@ composer check        # php-cs-fixer (dry run) + PHPStan max + PHPUnit
 composer cs:fix       # apply code style
 ```
 
-See [AGENTS.md](AGENTS.md) for the conventions (also useful for human contributors).
+Start with [AGENTS.md](AGENTS.md) to find project rules, topic guides and checks for your
+change (also useful for human contributors).
 
 ## Credits & license
 

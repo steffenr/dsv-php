@@ -25,4 +25,4 @@ information by made-up values, or attach the output of
 
 List-specific rules (fields, enum values, cardinalities) are generated from the TypeScript
 sibling project. If a rule looks wrong, please open an issue there as well as here; see
-"Updating the schema" in [AGENTS.md](AGENTS.md).
+[docs/knowledge/schema.md](docs/knowledge/schema.md).
