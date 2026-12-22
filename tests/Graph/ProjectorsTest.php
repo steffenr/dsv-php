@@ -7,7 +7,6 @@ namespace SteffenR\Dsv\Tests\Graph;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use SteffenR\Dsv\Diagnostic\DiagnosticCode;
 use SteffenR\Dsv\Dsv;
 use SteffenR\Dsv\Graph\DefinitionProjector;
 use SteffenR\Dsv\Graph\RecordReader;
@@ -183,16 +182,21 @@ final class ProjectorsTest extends TestCase
     public function testProjectionIsAvailableForDiagnosticsFromRealFiles(): void
     {
         $count = 0;
+        $codes = [];
         foreach (self::fixturePaths('real') as $path) {
             $parsed = Dsv::parseAny(self::fixture($path));
             if ($parsed->document->listType === 'Wettkampfdefinitionsliste' && $parsed->document->records !== []) {
-                $g = Dsv::projectDefinition($parsed->document)->graph;
-                self::assertNotSame([], $g->abschnitte, $path);
+                $projected = Dsv::projectDefinition($parsed->document);
+                self::assertNotSame([], $projected->graph->abschnitte, $path);
+                foreach ($projected->diagnostics as $diagnostic) {
+                    $codes[$diagnostic->code->value] = true;
+                }
                 ++$count;
             }
         }
 
         self::assertGreaterThan(0, $count);
-        self::assertTrue(DiagnosticCode::DanglingReference->value === 'dangling-reference');
+        // The public code string is stable API: real files must keep producing it.
+        self::assertArrayHasKey('dangling-reference', $codes);
     }
 }
